@@ -110,6 +110,12 @@ void nam::wavenet::detail::Layer::SetMaxBufferSize(const int maxBufferSize)
   _input_mixin.SetMaxBufferSize(maxBufferSize);
   const long z_channels = this->_conv.get_out_channels(); // This is 2*bottleneck when gated, bottleneck when not
   _z.resize(z_channels, maxBufferSize);
+
+  if (_gating_activation)
+    _gating_activation->SetMaxBufferSize(maxBufferSize);
+  if (_blending_activation)
+    _blending_activation->SetMaxBufferSize(maxBufferSize);
+
   if (this->_layer1x1)
   {
     this->_layer1x1->SetMaxBufferSize(maxBufferSize);
